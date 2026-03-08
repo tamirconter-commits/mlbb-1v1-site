@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MLBB 1v1 Lobby</title>
+<style>
+body{
+font-family: Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+padding:40px;
+}
+.box{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+width:300px;
+margin:auto;
+}
+button{
+padding:10px;
+margin:5px;
+border:none;
+border-radius:6px;
+background:#3b82f6;
+color:white;
+}
+input{
+padding:8px;
+margin:5px;
+width:90%;
+}
+</style>
+</head>
+
+<body>
+
+<h1>MLBB 1v1 Lobby</h1>
+
+<div class="box">
+
+<input id="name" placeholder="Username">
+
+<br>
+
+<button onclick="createLobby()">Create Lobby</button>
+
+<br>
+
+<input id="lobby" placeholder="Lobby ID">
+
+<button onclick="joinLobby()">Join Lobby</button>
+
+<p id="status">No lobby</p>
+
+</div>
+
+<script>
+
+let lobbies = {};
+
+function createLobby(){
+let name=document.getElementById("name").value || "Player1";
+let id=Math.floor(Math.random()*10000);
+lobbies[id]={p1:name,p2:null};
+document.getElementById("status").innerText="Lobby "+id+" created";
+}
+
+function joinLobby(){
+let name=document.getElementById("name").value || "Player2";
+let id=document.getElementById("lobby").value;
+
+if(lobbies[id] && !lobbies[id].p2){
+lobbies[id].p2=name;
+document.getElementById("status").innerText=lobbies[id].p1+" vs "+lobbies[id].p2;
+}else{
+document.getElementById("status").innerText="Lobby not found";
+}
+}
+
+</script>
+
+</body>
+</html>
